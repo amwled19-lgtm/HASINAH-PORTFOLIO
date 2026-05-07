@@ -4,244 +4,463 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بورتفوليو حسينة سلطان</title>
+
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       font-family: "Tahoma", Arial, sans-serif;
-      background: linear-gradient(to bottom, #f8f5ef, #fffdf9);
-      color: #3b332b;
+      background: linear-gradient(180deg, #fff7f4 0%, #fffdf9 50%, #f8efe5 100%);
+      color: #3b2f2f;
       line-height: 1.9;
     }
 
     .hero {
-      background: linear-gradient(135deg, #b9923f, #e7d09a);
-      color: white;
+      min-height: 85vh;
+      background:
+        linear-gradient(rgba(75, 45, 45, 0.55), rgba(155, 108, 80, 0.45)),
+        linear-gradient(135deg, #c99383, #d9b15f, #f5d9d0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 70px 20px 60px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      padding: 60px 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 50%;
+      top: -120px;
+      right: -120px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      bottom: -110px;
+      left: -90px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 8px 20px;
+      border-radius: 30px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      backdrop-filter: blur(5px);
     }
 
     .hero h1 {
-      font-size: 44px;
-      margin-bottom: 12px;
+      font-size: 54px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
       font-weight: bold;
     }
 
     .hero p {
-      font-size: 20px;
-      opacity: 0.98;
+      font-size: 22px;
+      margin-bottom: 10px;
     }
 
-    .container {
-      width: 92%;
-      max-width: 1100px;
-      margin: 35px auto 50px;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 28px;
-      margin-bottom: 25px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
-      border: 1px solid #f0e6d0;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(0,0,0,0.09);
-    }
-
-    h2 {
-      color: #b4882f;
-      margin-bottom: 18px;
-      font-size: 28px;
-      border-right: 5px solid #d4af37;
-      padding-right: 12px;
-    }
-
-    p {
+    .hero .desc {
       font-size: 18px;
-      color: #4a433b;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    ul li {
-      background: #fcfaf6;
-      margin-bottom: 12px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border-right: 4px solid #d4af37;
-      font-size: 17px;
-    }
-
-    .works li,
-    .services li,
-    .experience li {
-      background: #fcfaf6;
+      max-width: 760px;
+      margin: 18px auto 0;
+      color: #fff8f3;
     }
 
     .buttons {
-      margin-top: 22px;
+      margin-top: 32px;
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .btn {
       display: inline-block;
-      padding: 12px 24px;
-      border-radius: 30px;
+      padding: 13px 28px;
+      border-radius: 35px;
       text-decoration: none;
-      font-size: 16px;
       font-weight: bold;
-      transition: 0.25s;
+      font-size: 16px;
+      transition: 0.3s ease;
     }
 
-    .btn-main {
+    .btn-primary {
       background: #ffffff;
-      color: #b4882f;
+      color: #a77a23;
       border: 2px solid #ffffff;
     }
 
-    .btn-main:hover {
+    .btn-primary:hover {
       background: transparent;
-      color: #fff;
+      color: white;
     }
 
-    .btn-outline {
+    .btn-secondary {
       background: transparent;
-      color: #fff;
-      border: 2px solid #fff;
+      color: white;
+      border: 2px solid #ffffff;
     }
 
-    .btn-outline:hover {
-      background: #fff;
-      color: #b4882f;
+    .btn-secondary:hover {
+      background: white;
+      color: #a77a23;
     }
 
-    .contact-box {
-      background: linear-gradient(135deg, #f9f2df, #fff);
-      border: 1px solid #ecd9a8;
+    .container {
+      width: 92%;
+      max-width: 1120px;
+      margin: -70px auto 60px;
+      position: relative;
+      z-index: 5;
     }
 
-    .contact-box a {
-      color: #9f7726;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(88, 61, 45, 0.10);
+      border: 1px solid #f0dcc6;
+    }
+
+    .stat-card h3 {
+      color: #b5862d;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card p {
+      color: #6c5a50;
+      font-size: 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 32px;
+      margin-bottom: 26px;
+      box-shadow: 0 12px 30px rgba(88, 61, 45, 0.10);
+      border: 1px solid #f0dcc6;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px rgba(88, 61, 45, 0.14);
+    }
+
+    h2 {
+      color: #a77a23;
+      font-size: 30px;
+      margin-bottom: 18px;
+      border-right: 6px solid #d9b15f;
+      padding-right: 14px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #4b3f3b;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    li {
+      background: #fff8f3;
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border-right: 5px solid #d9b15f;
+      font-size: 17px;
+      color: #4b3f3b;
+    }
+
+    .works-list li {
+      border-right-color: #c99383;
+      background: #fff4f1;
+    }
+
+    .service-list li {
+      border-right-color: #d9b15f;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #fff5ee, #fff);
+      border: 1px solid #ecd7bf;
+    }
+
+    .portfolio-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .link-card {
+      display: block;
+      background: #fff8f3;
+      padding: 18px;
+      border-radius: 18px;
       text-decoration: none;
+      color: #9c7024;
+      font-weight: bold;
+      border: 1px solid #ecd7bf;
+      transition: 0.25s ease;
+    }
+
+    .link-card:hover {
+      background: #d9b15f;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .contact {
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(201,147,131,0.12), rgba(217,177,95,0.18)),
+        #ffffff;
+    }
+
+    .contact p {
+      max-width: 750px;
+      margin: 0 auto 18px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 28px 15px;
+      color: #7c665a;
+      font-size: 15px;
+      background: #fff8f3;
+      border-top: 1px solid #efd8c8;
+    }
+
+    .soft-title {
+      color: #b5862d;
       font-weight: bold;
     }
 
-    footer {
-      text-align: center;
-      padding: 28px 15px;
-      color: #7a6d5b;
-      font-size: 15px;
-      margin-top: 15px;
-    }
+    @media (max-width: 900px) {
+      .grid,
+      .two-columns,
+      .portfolio-links {
+        grid-template-columns: 1fr;
+      }
 
-    @media (max-width: 768px) {
+      .container {
+        margin-top: -40px;
+      }
+
       .hero h1 {
-        font-size: 32px;
+        font-size: 38px;
       }
 
       .hero p {
-        font-size: 17px;
+        font-size: 18px;
+      }
+
+      .hero .desc {
+        font-size: 16px;
       }
 
       h2 {
-        font-size: 24px;
+        font-size: 25px;
       }
 
-      p, ul li {
+      p,
+      li {
         font-size: 16px;
       }
     }
   </style>
 </head>
+
 <body>
 
-  <section class="hero">
-    <h1>حسينة سلطان</h1>
-    <p>مدربة | مستشارة أسرية سابقة | إعداد سيرة ذاتية وتطوير مهني</p>
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">ملف أعمال احترافي</span>
+      <h1>حسينة سلطان</h1>
+      <p>مدربة | مستشارة أسرية سابقة | إعداد سيرة ذاتية وتطوير مهني</p>
+      <p class="desc">
+        أقدّم خبرتي في التعليم والتدريب وصناعة المحتوى المهني لمساعدة الباحثين عن عمل
+        على بناء حضور احترافي، وسيرة ذاتية قوية، واستعداد أفضل للمقابلات الوظيفية.
+      </p>
 
-    <div class="buttons">
-      <a class="btn btn-main" href="https://amwled19-lgtm.github.io/HASINAH-PORTFOLIO/" target="_blank">عرض الموقع</a>
-      <a class="btn btn-outline" href="#" target="_blank">تواصلي معي</a>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#works">عرض أعمالي</a>
+        <a class="btn btn-secondary" href="#contact">تواصلي معي</a>
+      </div>
     </div>
-  </section>
+  </header>
 
-  <div class="container">
+  <main class="container">
+
+    <section class="grid">
+      <div class="stat-card">
+        <h3>30+</h3>
+        <p>سنة خبرة في التعليم والتدريب</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>تدريب</h3>
+        <p>إعداد عروض ودورات توعوية وتطويرية</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>CV</h3>
+        <p>تحسين السيرة الذاتية والملف المهني</p>
+      </div>
+    </section>
 
     <section class="card">
       <h2>من أنا</h2>
       <p>
-        أمتلك خبرة طويلة في مجال التعليم والتدريب، وإعداد المحتوى التربوي والتطويري،
-        مع اهتمام خاص بمساعدة الباحثين عن عمل على بناء سيرة ذاتية احترافية،
-        وتحسين الملف المهني، والاستعداد للمقابلات الوظيفية بثقة واحتراف.
+        أنا حسينة سلطان، أمتلك خبرة طويلة في مجال التعليم والتدريب وإعداد المحتوى التربوي والتطويري.
+        عملت سابقًا في تقديم محتوى تدريبي وتوعوي، وأسعى اليوم إلى توظيف هذه الخبرات في مساعدة الباحثين
+        عن عمل على بناء سيرة ذاتية احترافية، وتحسين ملفهم المهني، والاستعداد للمقابلات بثقة واحتراف.
       </p>
     </section>
 
-    <section class="card">
-      <h2>خبراتي</h2>
-      <ul class="experience">
-        <li>خبرة طويلة في مجال التعليم والتدريب.</li>
-        <li>إعداد عروض تدريبية وتوعوية وتربوية.</li>
-        <li>مدربة ومستشارة أسرية سابقة.</li>
-        <li>إعداد محتوى مهني يساعد على تطوير السيرة الذاتية.</li>
-        <li>المساعدة في الاستعداد للمقابلات الوظيفية وتطوير الملف المهني.</li>
-      </ul>
+    <section class="two-columns">
+      <div class="card">
+        <h2>خبراتي</h2>
+        <ul>
+          <li>خبرة طويلة في التعليم والتدريب.</li>
+          <li>إعداد محتوى تدريبي وتربوي وتوعوي.</li>
+          <li>مدربة ومستشارة أسرية سابقة.</li>
+          <li>خبرة في تطوير المهارات المهنية والشخصية.</li>
+          <li>تقديم محتوى يساعد على الاستعداد الوظيفي.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>مهاراتي</h2>
+        <ul>
+          <li>التواصل الفعّال مع المتدربين والعملاء.</li>
+          <li>كتابة المحتوى التعريفي والمهني.</li>
+          <li>تنظيم المعلومات وترتيبها بشكل احترافي.</li>
+          <li>إعداد العروض التقديمية والدورات.</li>
+          <li>تحسين صياغة السيرة الذاتية ورسائل التقديم.</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="card">
+    <section class="card highlight">
       <h2>خدماتي</h2>
-      <ul class="services">
-        <li>إعداد السيرة الذاتية الاحترافية.</li>
-        <li>تحسين وتنسيق السيرة الذاتية.</li>
-        <li>كتابة الهدف الوظيفي ورسائل التقديم.</li>
-        <li>التدريب على المقابلات الوظيفية.</li>
-        <li>إعداد عروض تدريبية وتوعوية.</li>
+      <ul class="service-list">
+        <li>إعداد السيرة الذاتية الاحترافية باللغة العربية أو الإنجليزية.</li>
+        <li>تحسين وتنسيق السيرة الذاتية لتناسب الوظائف المستهدفة.</li>
+        <li>كتابة الهدف الوظيفي والنبذة الشخصية بطريقة مؤثرة.</li>
+        <li>إعداد رسائل تقديم للوظائف بشكل مهني.</li>
+        <li>التدريب على أسئلة المقابلات الوظيفية.</li>
+        <li>إعداد عروض تدريبية وتوعوية منظمة وجذابة.</li>
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card" id="works">
       <h2>نماذج من أعمالي</h2>
-      <ul class="works">
+      <p>
+        قدمت سابقًا عددًا من الدورات والعروض التوعوية والتربوية والصحية،
+        إضافة إلى أعمال في إعداد المحتوى المهني والتطويري.
+      </p>
+
+      <ul class="works-list">
         <li>إعلان دورة: رحلة قيادة الحياة الزوجية.</li>
         <li>دورة: التخطيط الشخصي في السيرة النبوية.</li>
         <li>عروض تربوية وتعليمية متنوعة.</li>
         <li>عروض توعوية في الأسرة والتطوير الذاتي.</li>
-        <li>محتوى تطويري ومهني خاص بالسيرة الذاتية والاستعداد الوظيفي.</li>
+        <li>محتوى خاص بالسيرة الذاتية والاستعداد للمقابلات.</li>
       </ul>
     </section>
 
-    <section class="card contact-box">
-      <h2>التواصل</h2>
+    <section class="card">
+      <h2>روابط مهمة</h2>
       <p>
-        يمكنكم التواصل معي والاطلاع على أعمالي من خلال المدونة أو الروابط المخصصة لذلك.
+        يمكن إضافة روابط المدونة، نماذج العروض، أو ملفات Google Drive هنا لاحقًا.
       </p>
-      <p style="margin-top: 12px;">
-        رابط ملف الأعمال:
-        <a href="https://amwled19-lgtm.github.io/HASINAH-PORTFOLIO/" target="_blank">
-          اضغطي هنا
+
+      <div class="portfolio-links">
+        <a class="link-card" href="https://amwled19-lgtm.github.io/HASINAH-PORTFOLIO/" target="_blank">
+          رابط ملف الأعمال الإلكتروني
         </a>
-      </p>
+
+        <a class="link-card" href="#" target="_blank">
+          رابط المدونة
+        </a>
+
+        <a class="link-card" href="#" target="_blank">
+          نماذج العروض التدريبية
+        </a>
+
+        <a class="link-card" href="#" target="_blank">
+          صفحة التواصل
+        </a>
+      </div>
     </section>
 
-  </div>
+    <section class="card contact" id="contact">
+      <h2>التواصل</h2>
+      <p>
+        يسعدني استقبال طلبات إعداد السيرة الذاتية، تحسين الملف المهني، أو إعداد العروض التدريبية.
+        يمكن التواصل من خلال المدونة أو الروابط التي سيتم إضافتها في صفحة الأعمال.
+      </p>
 
-  <footer>
-    © 2026 حسينة سلطان - جميع الحقوق محفوظة
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://amwled19-lgtm.github.io/HASINAH-PORTFOLIO/" target="_blank">
+          زيارة الملف
+        </a>
+        <a class="btn btn-secondary" href="#works">
+          مشاهدة الأعمال
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 حسينة سلطان - جميع الحقوق محفوظة</p>
   </footer>
 
 </body>
