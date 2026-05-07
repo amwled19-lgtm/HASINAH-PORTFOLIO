@@ -1,133 +1,248 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بورتفوليو حسينة سلطان</title>
-
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #fff8f5;
-      color: #333;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      line-height: 1.8;
+      padding: 0;
     }
 
-    header {
-      background: linear-gradient(135deg, #d4af37, #f3d98b);
+    body {
+      font-family: "Tahoma", Arial, sans-serif;
+      background: linear-gradient(to bottom, #f8f5ef, #fffdf9);
+      color: #3b332b;
+      line-height: 1.9;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #b9923f, #e7d09a);
       color: white;
       text-align: center;
-      padding: 40px 15px;
+      padding: 70px 20px 60px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 34px;
+    .hero h1 {
+      font-size: 44px;
+      margin-bottom: 12px;
+      font-weight: bold;
     }
 
-    header p {
-      font-size: 18px;
-      margin-top: 10px;
+    .hero p {
+      font-size: 20px;
+      opacity: 0.98;
     }
 
-    section {
-      background: white;
-      margin: 20px auto;
-      padding: 22px;
-      max-width: 850px;
-      border-radius: 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 35px auto 50px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+      border: 1px solid #f0e6d0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.09);
     }
 
     h2 {
-      color: #b8860b;
-      margin-top: 0;
+      color: #b4882f;
+      margin-bottom: 18px;
+      font-size: 28px;
+      border-right: 5px solid #d4af37;
+      padding-right: 12px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #4a433b;
     }
 
     ul {
-      padding-right: 20px;
+      list-style: none;
+      padding: 0;
     }
 
-    a {
-      color: #b8860b;
-      font-weight: bold;
+    ul li {
+      background: #fcfaf6;
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border-right: 4px solid #d4af37;
+      font-size: 17px;
+    }
+
+    .works li,
+    .services li,
+    .experience li {
+      background: #fcfaf6;
+    }
+
+    .buttons {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 30px;
       text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .btn-main {
+      background: #ffffff;
+      color: #b4882f;
+      border: 2px solid #ffffff;
+    }
+
+    .btn-main:hover {
+      background: transparent;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: #b4882f;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #f9f2df, #fff);
+      border: 1px solid #ecd9a8;
+    }
+
+    .contact-box a {
+      color: #9f7726;
+      text-decoration: none;
+      font-weight: bold;
     }
 
     footer {
       text-align: center;
-      padding: 20px;
-      color: #777;
-      font-size: 14px;
+      padding: 28px 15px;
+      color: #7a6d5b;
+      font-size: 15px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      p, ul li {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
-
 <body>
 
-<header>
-  <h1>حسينة سلطان</h1>
-  <p>مدربة | مستشارة أسرية سابقة | إعداد سيرة ذاتية وتطوير مهني</p>
-</header>
+  <section class="hero">
+    <h1>حسينة سلطان</h1>
+    <p>مدربة | مستشارة أسرية سابقة | إعداد سيرة ذاتية وتطوير مهني</p>
 
-<section>
-  <h2>من أنا</h2>
-  <p>
-    أمتلك خبرة طويلة في التعليم والتدريب، وإعداد المحتوى التربوي والتطويري،
-    مع اهتمام بمساعدة الباحثين عن عمل على بناء سيرة ذاتية احترافية والاستعداد للمقابلات الوظيفية بثقة.
-  </p>
-</section>
+    <div class="buttons">
+      <a class="btn btn-main" href="https://amwled19-lgtm.github.io/HASINAH-PORTFOLIO/" target="_blank">عرض الموقع</a>
+      <a class="btn btn-outline" href="#" target="_blank">تواصلي معي</a>
+    </div>
+  </section>
 
-<section>
-  <h2>خبراتي</h2>
-  <ul>
-    <li>خبرة طويلة في مجال التعليم والتدريب.</li>
-    <li>خبرة في إعداد العروض التدريبية والتوعوية.</li>
-    <li>مدربة ومستشارة أسرية سابقة.</li>
-    <li>اهتمام بتطوير المهارات المهنية والوظيفية.</li>
-    <li>إعداد محتوى يساعد على تحسين السيرة الذاتية والاستعداد للمقابلات.</li>
-  </ul>
-</section>
+  <div class="container">
 
-<section>
-  <h2>خدماتي</h2>
-  <ul>
-    <li>إعداد السيرة الذاتية الاحترافية.</li>
-    <li>تحسين السيرة الذاتية وتنسيقها.</li>
-    <li>كتابة الهدف الوظيفي ورسائل التقديم.</li>
-    <li>التدريب على المقابلات الوظيفية.</li>
-    <li>إعداد عروض تدريبية وتوعوية.</li>
-  </ul>
-</section>
+    <section class="card">
+      <h2>من أنا</h2>
+      <p>
+        أمتلك خبرة طويلة في مجال التعليم والتدريب، وإعداد المحتوى التربوي والتطويري،
+        مع اهتمام خاص بمساعدة الباحثين عن عمل على بناء سيرة ذاتية احترافية،
+        وتحسين الملف المهني، والاستعداد للمقابلات الوظيفية بثقة واحتراف.
+      </p>
+    </section>
 
-<section>
-  <h2>نماذج من أعمالي</h2>
-  <p>
-    قدمت سابقًا عددًا من العروض والدورات التوعوية والتربوية والصحية،
-    ومن نماذج الأعمال:
-  </p>
-  <ul>
-    <li>إعلان دورة: رحلة قيادة الحياة الزوجية.</li>
-    <li>دورة: التخطيط الشخصي في السيرة النبوية.</li>
-    <li>عروض تربوية وتعليمية متنوعة.</li>
-    <li>عروض توعوية في الأسرة والتطوير الذاتي.</li>
-  </ul>
-  <p>
-    سيتم إضافة روابط العروض والملفات قريبًا.
-  </p>
-</section>
+    <section class="card">
+      <h2>خبراتي</h2>
+      <ul class="experience">
+        <li>خبرة طويلة في مجال التعليم والتدريب.</li>
+        <li>إعداد عروض تدريبية وتوعوية وتربوية.</li>
+        <li>مدربة ومستشارة أسرية سابقة.</li>
+        <li>إعداد محتوى مهني يساعد على تطوير السيرة الذاتية.</li>
+        <li>المساعدة في الاستعداد للمقابلات الوظيفية وتطوير الملف المهني.</li>
+      </ul>
+    </section>
 
-<section>
-  <h2>التواصل</h2>
-  <p>
-    للتواصل أو طلب خدمة إعداد السيرة الذاتية وتطوير الملف المهني، يمكن التواصل عبر المدونة أو وسائل التواصل المتاحة.
-  </p>
-</section>
+    <section class="card">
+      <h2>خدماتي</h2>
+      <ul class="services">
+        <li>إعداد السيرة الذاتية الاحترافية.</li>
+        <li>تحسين وتنسيق السيرة الذاتية.</li>
+        <li>كتابة الهدف الوظيفي ورسائل التقديم.</li>
+        <li>التدريب على المقابلات الوظيفية.</li>
+        <li>إعداد عروض تدريبية وتوعوية.</li>
+      </ul>
+    </section>
 
-<footer>
-  <p>© 2026 حسينة سلطان - جميع الحقوق محفوظة</p>
-</footer>
+    <section class="card">
+      <h2>نماذج من أعمالي</h2>
+      <ul class="works">
+        <li>إعلان دورة: رحلة قيادة الحياة الزوجية.</li>
+        <li>دورة: التخطيط الشخصي في السيرة النبوية.</li>
+        <li>عروض تربوية وتعليمية متنوعة.</li>
+        <li>عروض توعوية في الأسرة والتطوير الذاتي.</li>
+        <li>محتوى تطويري ومهني خاص بالسيرة الذاتية والاستعداد الوظيفي.</li>
+      </ul>
+    </section>
+
+    <section class="card contact-box">
+      <h2>التواصل</h2>
+      <p>
+        يمكنكم التواصل معي والاطلاع على أعمالي من خلال المدونة أو الروابط المخصصة لذلك.
+      </p>
+      <p style="margin-top: 12px;">
+        رابط ملف الأعمال:
+        <a href="https://amwled19-lgtm.github.io/HASINAH-PORTFOLIO/" target="_blank">
+          اضغطي هنا
+        </a>
+      </p>
+    </section>
+
+  </div>
+
+  <footer>
+    © 2026 حسينة سلطان - جميع الحقوق محفوظة
+  </footer>
 
 </body>
 </html>
